@@ -1,0 +1,25 @@
+/* Each film uses the same crop as the printed artwork underneath it. */
+.poster,.cover {isolation:isolate;overflow:hidden}
+.poster .caption,.cover .headline {z-index:2}
+.poster .caption {position:absolute}
+canvas.film {position:absolute;inset:auto 0 0;width:100%;height:auto;pointer-events:none}
+canvas.film {z-index:1}
+#chapter nav .return {margin-left:auto}
+#chapter nav a:first-child{margin-right:0}
+#chapter nav {gap:clamp(10px,2vw,28px)}
+#chapter .motion {display:grid;flex:none;margin:0}
+@media(max-width:700px){
+ #chapter .poster .caption {position:relative;top:auto;left:auto;z-index:2;padding:30px 6px 21px}
+ .poster>img {position:relative;visibility:visible}
+ .poster .caption h2{line-height:1.04}
+ #chapter nav{font-size:clamp(12px,3.55vw,16px)}
+ #chapter .caption .pill,.headline .pill{box-shadow:0 3px var(--ink)}
+}
+@media(max-width:650px){
+ .cover .headline{position:relative;z-index:2}
+ .cover .art{mask-image:none;margin:0}
+ .cover{padding:0}
+ .cover .headline{padding:32px 0 16px}
+}
+.cover .headline,.poster .caption{translate:0 var(--shift,0px)}
+@media(max-width:700px){.cover .headline,.poster .caption{translate:0 calc(var(--shift,0px) * .38)}}
