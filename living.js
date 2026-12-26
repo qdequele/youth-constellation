@@ -136,7 +136,7 @@ function start(){
   // Clip inside the ink and redraw its edge, so no sky or hardware travels with it.
   const paper=new Path2D('M505 119 Q489 75 475 36 Q473 30 481 27 Q530 15 582 9.5 Q589 8.5 591 15 Q608 59 615 96 Z');
   const slot=new Path2D('M499.8 113.8 Q551 102 620.5 91.4');
-  const housing=new Path2D('M497 99 L614 75 L616 87 L620 93 L504 121 Z');
+  const housing=new Path2D('M497 99 L618 75 L619 87 L620 93 L504 121 Z');
   // Continue the paper grain through the entire strip of sky, including
   // the top left corner that is exposed when the print retracts.
   const air=base.getImageData(896,0,374,222);
@@ -148,7 +148,7 @@ function start(){
    for(let j=0;j<3;j++)air.data[k+j]+=(tone[j]+grain-air.data[k+j])*mix
   }
   base.save();
-  base.clip(new Path2D('M448 0H635V70L614 76L501 99L448 95Z'));
+  base.clip(new Path2D('M448 0H635V70L618 76L501 99L448 95Z'));
   const skyPatch=layer(374,222);
   skyPatch.putImageData(air,0,0);
   base.drawImage(skyPatch.canvas,448,0,187,111);
@@ -157,7 +157,7 @@ function start(){
   base.clip(housing);
   base.fillStyle='#ffb9f4';base.fillRect(480,80,160,50);
   base.lineCap='round';base.strokeStyle='#411040';base.lineWidth=4;
-  base.stroke(new Path2D('M488 106Q493 103 503 101.5L611 81Q624 80 634 89'));
+  base.stroke(new Path2D('M488 106Q493 103 503 101.5L611 81.7Q624 81 634 89'));
   base.strokeStyle='#ffb9f4';base.lineWidth=8;base.stroke(slot);
   base.strokeStyle='#3c0d3d';base.lineWidth=5;base.stroke(slot);
   base.restore();
