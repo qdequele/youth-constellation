@@ -260,7 +260,7 @@ function select(k){count=k;const [action,heading,detail]=choices[k];const sample
 choices.forEach(([a],k)=>{if(i===6&&k)return;const b=document.createElement('button');b.textContent=a;b.onclick=()=>select(i===6?(count+1)%4:k);$('.options').append(b)});select(0);window.scrollTo({top:0,behavior:'instant'});chapter.querySelector('h1').focus({preventScroll:true});
 }
 window.addEventListener('hashchange',route);route();
-</script><script src="living.js?v=3"></script></body></html>
+</script><script src="living.js?v=6"></script></body></html>
 
 <!-- Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), 
 with Reserved Font Name Lilita
