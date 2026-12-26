@@ -54,16 +54,9 @@ function start(){
      case 5: skyColor=[49,170,251];break;
      case 6: skyColor=[254,162+6*v,186+5*v];break;
      case 7: skyColor=[95,38,243];break;
-     case 8: skyColor=[160+14*u+26*v,96+11*u+18*v,250];break;
     }
     const dist=Math.hypot(skyColor[0]-fg.data[n],skyColor[1]-fg.data[n+1],skyColor[2]-fg.data[n+2]);
     const a=clamp((dist-cutoff)/20);
-    if(id===8){
-     // Continue the paper grain through the entire print area.
-     const paper=[160+14*u+29*v,96+12*u+25*v,249];
-     const amount=clamp((dist-8)/18);
-     for(let j=0;j<3;j++)skyColor[j]=paper[j]*amount+bg.data[n+j]*(1-amount);
-    }
     const grain=(Math.sin(x*217+y*83)*8342.1%1)*5;
     for(let j=0;j<3;j++)bg.data[n+j]+=(skyColor[j]+grain-bg.data[n+j])*a;
     fg.data[n+3]*=a
@@ -139,32 +132,50 @@ function start(){
   base.stroke(new Path2D('M466 105L465 113M485 105L484 113'));
   break;
  case 8:{
-  // Feed the print through the slot, always behind its lower lip.
-  const photo=separate('M465 22L597 0L620 92L503 118Z',464,0,620,120,33);
-  // Blend a continuous strip of sky across both edges of the slot.
-  const air=base.getImageData(896,0,374,198);
-  for(let y=0;y<198;y++)for(let x=0;x<374;x++){
+  // Local coordinates from the printed photo, in the unzoomed 887 × 444 frame.
+  // Clip inside the ink and redraw its edge, so no sky or hardware travels with it.
+  const paper=new Path2D('M505 119 Q489 75 475 36 Q473 30 481 27 Q530 15 582 9.5 Q589 8.5 591 15 Q608 59 615 96 Z');
+  const slot=new Path2D('M499.8 113.8 Q551 102 620.5 91.4');
+  const housing=new Path2D('M497 99 L614 75 L616 87 L620 93 L504 121 Z');
+  // Continue the paper grain through the entire strip of sky, including
+  // the top left corner that is exposed when the print retracts.
+  const air=base.getImageData(896,0,374,222);
+  for(let y=0;y<222;y++)for(let x=0;x<374;x++){
    const k=(y*374+x)*4;
-   const mix=clamp(Math.min(x,373-x,199-y-.18*x)/34);
+   const mix=clamp(Math.min(x,373-x)/24);
    const grain=8*(Math.random()-.5);
    const tone=[158+.041*x+.128*y,95+.034*x+.101*y,249];
    for(let j=0;j<3;j++)air.data[k+j]+=(tone[j]+grain-air.data[k+j])*mix
   }
-  base.putImageData(air,896,0);
   base.save();
-  base.lineCap='round';base.strokeStyle='#461142';base.lineWidth=7;
-  base.stroke(new Path2D('M497 106L614 81'));
-  base.strokeStyle='#ffbdeb';base.lineWidth=13;
-  base.stroke(new Path2D('M501 111L613 87'));
-  base.strokeStyle='#40123e';base.lineWidth=6;
-  base.stroke(new Path2D('M488 121L620 93'));
+  base.clip(new Path2D('M448 0H635V70L614 76L501 99L448 95Z'));
+  const skyPatch=layer(374,222);
+  skyPatch.putImageData(air,0,0);
+  base.drawImage(skyPatch.canvas,448,0,187,111);
   base.restore();
-  piece(photo,0,0,t=>{
+  base.save();
+  base.clip(housing);
+  base.fillStyle='#ffb9f4';base.fillRect(480,80,160,50);
+  base.lineCap='round';base.strokeStyle='#411040';base.lineWidth=4;
+  base.stroke(new Path2D('M488 106Q493 103 503 101.5L611 81Q624 80 634 89'));
+  base.strokeStyle='#ffb9f4';base.lineWidth=8;base.stroke(slot);
+  base.strokeStyle='#3c0d3d';base.lineWidth=5;base.stroke(slot);
+  base.restore();
+  joints.push(t=>{
    const phase=t%6;
    const ease=u=>u*u*(3-2*u);
    const v=ease(clamp((phase-1)/1.3))-ease(clamp((phase-3.1)/.82));
-   return [0,13*v,37*v]
-  },'M453 0H636V88L483 120Z');
+   c.save();
+   c.clip(new Path2D('M450 0H640V87L620 92L507 116.8L495 114H450Z'));
+   c.translate(12*v,37*v);
+   c.save();c.clip(paper);c.drawImage(original,0,0,W,H);c.restore();
+   c.lineJoin='round';c.lineWidth=4.2;c.strokeStyle='#3c0b3e';c.stroke(paper);
+   c.restore();
+   // This front edge is fixed to the camera, drawn last over the photo.
+   c.save();c.strokeStyle='#380c3d';c.lineWidth=4.5;c.lineCap='round';
+   c.stroke(new Path2D('M500 114Q503 117 507 116.8L620 92'));
+   c.restore();
+  });
   break;
  }
  }
