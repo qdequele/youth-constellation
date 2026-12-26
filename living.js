@@ -188,26 +188,27 @@ function start(){
   }
  }
  function studioFace(t){
-  // The host looks to the left, at the studio microphone.
   const closed=clamp(1-Math.abs(t%4.8-1.6)/.13);
   if(closed){
-   for(const [x,y,r] of [[547.3,146,5.1],[569.4,151.5,5.7]]){
-    dot(x,y,r+1.6,'#fab0e4',9);
-    dot(x,y,r,ink,Math.max(1.2,7.8*(1-closed*1.6)));
+   for(const [x,y,rx,ry] of [[550,155,5.9,8.2],[578.4,156.5,6.1,8.6]]){
+    dot(x,y,rx+1.6,'#fba6e5',ry+1.6);
+    dot(x,y,rx,ink,Math.max(1.1,ry*(1-closed)));
    }
   }
+  // Anchor the corners and move only the lower lip and tongue.
   const phrase=clamp(2.4*sin(t*1.6));
   if(!phrase)return;
   c.save();
-  const blush=c.createRadialGradient(555,184,24,555,184,29);
-  blush.addColorStop(0,'#fba9df');blush.addColorStop(1,'#fba9df00');
-  c.beginPath();c.moveTo(537,158);c.lineTo(575,165);
-  c.lineTo(574,189);c.lineTo(563,211);c.lineTo(538,211);c.fillStyle=blush;c.fill();
-  const depth=41-phrase*(14+9*sin(t*12)+5*sin(t*18));
-  c.beginPath();c.moveTo(540.8,162.6);c.quadraticCurveTo(553,174,569.8,169.5);
-  c.bezierCurveTo(569,168+depth*.52,559,165+depth,552,165+depth);
-  c.bezierCurveTo(544,165+depth,540,164+depth*.6,540.8,162.6);
-  c.lineWidth=2.8;c.lineJoin='round';c.strokeStyle=ink;c.stroke();c.fillStyle=ink;c.fill();c.clip();dot(555,164+depth-4,14,'#ff5e65',depth*.52);c.restore();
+  c.globalAlpha=1;
+  c.fillStyle='#fca3e4';
+  c.beginPath();c.moveTo(544,174);c.lineTo(583,175);
+  c.bezierCurveTo(580,203,545,202,544,174);c.fill();
+  const depth=15+phrase*(-3+3.8*sin(t*12)+2*sin(t*18));
+  c.beginPath();c.moveTo(547.3,178);
+  c.quadraticCurveTo(563,184,580,178.7);
+  c.bezierCurveTo(576,178+depth*1.32,553,178+depth*1.32,547.3,178);
+  c.lineWidth=2.6;c.lineJoin='round';c.strokeStyle=ink;c.stroke();c.fillStyle=ink;c.fill();c.clip();
+  dot(564,179+depth,11,'#fa395b',depth*.61);c.restore();
  }
  function effect(t){
   if(id===0){

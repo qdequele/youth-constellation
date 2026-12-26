@@ -177,7 +177,7 @@ steps.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('a
 function step(i){current=i;const [k,x,y,title,text]=steps[i],end=i===steps.length-1;$('.face').dataset.pose=poses[i];refresh();$('.copy').innerHTML='<div class="step">'+(i+1)+' / 7　'+(k?'Youth ':'')+apps[k][0]+'</div><h3>'+title+'</h3><p>'+text+'</p>';if(!root.classList.contains('still'))$('.copy').animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320});$('.back').disabled=!i;$('.next').textContent=end?'Recommencer ↺':'Étape suivante →';document.querySelectorAll('.track button').forEach((b,j)=>{b.classList.toggle('done',j<=i);b.setAttribute('aria-current',i===j?'step':'false')})}
 $('.back').onclick=()=>step(current-1);$('.next').onclick=()=>step((current+1)%steps.length);step(0)
 const multi=true;
-const worlds=["asset54.webp?v=2", "asset55.webp", "asset56.webp", "asset57.webp", "asset58.webp", "asset59.webp", "asset60.webp", "asset61.webp"];
+const worlds=["asset54.webp?v=3", "asset55.webp", "asset56.webp", "asset57.webp", "asset58.webp", "asset59.webp", "asset60.webp", "asset61.webp"];
 const actions=['Parler au coach','Faire le premier pas','Régler ma saison','Lire le roadbook','Choisir une boucle','Trouver ma sortie','Lancer le défi','Ouvrir le carnet'];
 const legends=['Le nuage anime son studio radio au-dessus des étoiles','La pousse s’élance dans une flaque au soleil levant','L’éclair sprinte sur la piste du stade','Le drapeau franchit la ligne au pied des montagnes','La montagne déplie sa carte au-dessus du lac','Les deux nuages longent les quais devant le café du club','L’étoile en rollers traverse un flipper cosmique','L’appareil photo feuillette son album'];
 const titles=['À l’écoute','Mes premiers pas','Le trail du Lac','Trail des Nuages','Carnet de terrain','Le café du canal','La chasse aux étoiles','Mon premier ultra'];
@@ -260,7 +260,7 @@ function select(k){count=k;const [action,heading,detail]=choices[k];const sample
 choices.forEach(([a],k)=>{if(i===6&&k)return;const b=document.createElement('button');b.textContent=a;b.onclick=()=>select(i===6?(count+1)%4:k);$('.options').append(b)});select(0);window.scrollTo({top:0,behavior:'instant'});chapter.querySelector('h1').focus({preventScroll:true});
 }
 window.addEventListener('hashchange',route);route();
-</script><script src="living.js?v=2"></script></body></html>
+</script><script src="living.js?v=3"></script></body></html>
 
 <!-- Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), 
 with Reserved Font Name Lilita
